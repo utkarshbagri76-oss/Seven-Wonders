@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Seven Wonders of the World</title>
+
+<style>
+body{
+font-family:Arial,sans-serif;
+background:#f4f4f4;
+margin:0;
+}
+
+header{
+background:#1f4e79;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+.card{
+background:white;
+width:90%;
+max-width:900px;
+margin:20px auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+img{
+width:100%;
+border-radius:10px;
+}
+
+.quiz{
+background:white;
+width:90%;
+max-width:900px;
+margin:20px auto;
+padding:20px;
+border-radius:10px;
+box-shadow:0 0 10px rgba(0,0,0,0.2);
+}
+
+button{
+background:#1f4e79;
+color:white;
+padding:10px 20px;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+#result{
+font-size:24px;
+font-weight:bold;
+margin-top:20px;
+}
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>🌍 Seven Wonders of the World</h1>
+<p>Facts, Photos and Quiz</p>
+</header>
+
+<div class="card">
+<img src="images/greatwall.jpg">
+<h2>Great Wall of China</h2>
+<p>The Great Wall stretches more than 21,000 km across China.</p>
+<p>It was built to protect ancient China from invasions.</p>
+</div>
+
+<div class="card">
+<img src="images/petra.jpg">
+<h2>Petra</h2>
+<p>Petra is located in Jordan.</p>
+<p>It is famous for buildings carved into pink sandstone cliffs.</p>
+</div>
+
+<div class="card">
+<img src="images/christ.jpg">
+<h2>Christ the Redeemer</h2>
+<p>This giant statue stands above Rio de Janeiro, Brazil.</p>
+<p>It is one of the world's most famous landmarks.</p>
+</div>
+
+<div class="card">
+<img src="images/machupicchu.jpg">
+<h2>Machu Picchu</h2>
+<p>Machu Picchu is an ancient Inca city in Peru.</p>
+<p>It sits high in the Andes Mountains.</p>
+</div>
+
+<div class="card">
+<img src="images/chichenitza.jpg">
+<h2>Chichen Itza</h2>
+<p>Chichen Itza is an ancient Mayan city in Mexico.</p>
+<p>It is famous for the El Castillo pyramid.</p>
+</div>
+
+<div class="card">
+<img src="images/colosseum.jpg">
+<h2>Colosseum</h2>
+<p>The Colosseum is located in Rome, Italy.</p>
+<p>Ancient gladiator battles were held there.</p>
+</div>
+
+<div class="card">
+<img src="images/tajmahal.jpg">
+<h2>Taj Mahal</h2>
+<p>The Taj Mahal is located in Agra, India.</p>
+<p>It was built by Emperor Shah Jahan.</p>
+</div>
+
+<div class="quiz">
+
+<h2>🧠 Quiz</h2>
+
+<p>1. Which wonder is located in India?</p>
+<input type="radio" name="q1" value="0"> Petra<br>
+<input type="radio" name="q1" value="1"> Taj Mahal<br>
+<input type="radio" name="q1" value="0"> Colosseum<br>
+
+<p>2. Which wonder is in Peru?</p>
+<input type="radio" name="q2" value="1"> Machu Picchu<br>
+<input type="radio" name="q2" value="0"> Petra<br>
+<input type="radio" name="q2" value="0"> Great Wall<br>
+
+<p>3. Which wonder is in Jordan?</p>
+<input type="radio" name="q3" value="1"> Petra<br>
+<input type="radio" name="q3" value="0"> Taj Mahal<br>
+<input type="radio" name="q3" value="0"> Colosseum<br>
+
+<p>4. Which wonder hosted gladiator contests?</p>
+<input type="radio" name="q4" value="0"> Great Wall<br>
+<input type="radio" name="q4" value="1"> Colosseum<br>
+<input type="radio" name="q4" value="0"> Petra<br>
+
+<p>5. Which wonder overlooks Rio de Janeiro?</p>
+<input type="radio" name="q5" value="0"> Chichen Itza<br>
+<input type="radio" name="q5" value="1"> Christ the Redeemer<br>
+<input type="radio" name="q5" value="0"> Machu Picchu<br>
+
+<br><br>
+
+<button onclick="checkQuiz()">Submit Quiz</button>
+
+<div id="result"></div>
+
+<h2>📚 Review Facts</h2>
+
+<ul>
+<li>Great Wall of China – Longest man-made structure.</li>
+<li>Petra – Ancient city carved into rock.</li>
+<li>Christ the Redeemer – Famous Brazilian statue.</li>
+<li>Machu Picchu – Ancient Inca city.</li>
+<li>Chichen Itza – Major Mayan archaeological site.</li>
+<li>Colosseum – Roman amphitheater.</li>
+<li>Taj Mahal – Monument of love in India.</li>
+</ul>
+
+</div>
+
+<script>
+function checkQuiz(){
+
+let score = 0;
+
+score += Number(document.querySelector('input[name="q1"]:checked')?.value || 0);
+score += Number(document.querySelector('input[name="q2"]:checked')?.value || 0);
+score += Number(document.querySelector('input[name="q3"]:checked')?.value || 0);
+score += Number(document.querySelector('input[name="q4"]:checked')?.value || 0);
+score += Number(document.querySelector('input[name="q5"]:checked')?.value || 0);
+
+document.getElementById("result").innerHTML =
+"🏆 Your Score: " + score + "/5";
+
+}
+</script>
+
+</body>
+</html>
